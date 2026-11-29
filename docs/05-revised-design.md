@@ -2,7 +2,7 @@
 
 This design replaces the scope and RQs of the original proposal, based on the novelty check in `04-literature-review.md`. Date: 2026-11-22.
 
-> **Update 2026-11-23:** §4.5, §6, §7 and §8 now include the paid-infrastructure plan: at most US$200 in total, RunPod only, Solana on the local validator and Devnet. The budget, the spending rules and the thesis operating model are in [10-paid-infrastructure-and-thesis.md](10-paid-infrastructure-and-thesis.md).
+> **Update 2026-11-23:** §4.5, §6, §7 and §8 now include the paid-infrastructure plan: at most US$200 in total, RunPod only, Solana on the local validator and Devnet. The budget and the spending rules are in [10-paid-infrastructure.md](10-paid-infrastructure.md).
 
 ## 1. The change in one paragraph
 
@@ -223,7 +223,7 @@ All six Sparks were inventoried on 2026-11-23 and are identical: driver 580.178.
 | Owned hardware is one model (DGX Spark) | Every other GPU model, including the x86 Blackwell card, is rented | L0–L2 run on the Sparks. Rent the consumer RTX 5090 for L3 and the RTX 4090 and RTX 3090 for L4 on RunPod (doc 10 §2). If a model is unavailable, report L4 for the models tested and narrow the claim |
 | The US$200 cap runs out (reruns, higher prices) | Fewer rented models | Load credit in US$50 steps, dry-run every workload on a Spark and smoke-test the x86 image on the cheapest pod first, review at US$120 spent. Drop the optional RTX 5090 first, then cut prompts on rentals. Never cut the reference config |
 | The Sparks are shared with a live production platform | A research job could disturb production, or be slowed by it | Use nodes 4 to 6, a small memory footprint and automatic stop conditions (doc 10 §2.2). Take all timing on rented pods. If the Sparks become unavailable, cut the Spark grid to the reference config and move it to an RTX 3090 pod (US$0.22/h) |
-| No mainnet measurement | Latency, priority fees and landing rate on mainnet are unknown | State it as a limitation. Report calculated mainnet fees. Mainnet measurement is a thesis extension |
+| No mainnet measurement | Latency, priority fees and landing rate on mainnet are unknown | State it as a limitation. Report calculated mainnet fees. Mainnet measurement is left for future work |
 | The Spark's aarch64 stack lags (no xformers, ComfyUI or custom-node problems on sm_121) | Gaps in the factor grid on the Spark | Use SDPA or split attention on the Spark and record the backend. If ComfyUI fails on the Spark, use it as a verifier-only node with a matched PyTorch/diffusers reference implementation for Tier B, and say so in the paper |
 | x_T differs between x86 and ARM | The exact seed binding breaks across CPUs | Report it as a finding. Fix a canonical noise path in the protocol (a pinned torch version, or scalar `randn` in chunks below the vectorization threshold), or use a tolerance for x_T |
 | A provider fakes trajectories that are consistent step by step | Faking one step needs a true step computation, so cheating gives no savings | State this as a lemma: any trajectory that passes all one-step checks is a valid trajectory for the committed model, up to τ |

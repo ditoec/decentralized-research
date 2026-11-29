@@ -6,7 +6,7 @@
 1. Never type a number into the paper by hand. Every number comes from `experiments/runs/<run_id>/`.
 2. Thresholds are frozen and hashed *before* attack data is looked at.
 3. Pin every version, and record it in the run manifest.
-4. Paid infrastructure is capped at **US$200 in total, on RunPod only**. Budget and spending rules: `docs/10-paid-infrastructure-and-thesis.md` §2.5. The co-author who holds the RunPod account approves every pod start.
+4. Paid infrastructure is capped at **US$200 in total, on RunPod only**. Budget and spending rules: `docs/10-paid-infrastructure.md` §2.5. The co-author who holds the RunPod account approves every pod start.
 5. The six DGX Sparks are the only owned hardware, and they **run a live production platform**. Follow the rules in §1.1 on every run. There are no owned RTX 5080s: every x86 GPU is a RunPod pod.
 
 Background reading: `docs/05-revised-design.md` (the design), `docs/06-code-audit.md` (the ComfyUI internals this relies on), and Figure 2 and Section 3-2 of the manuscript (the protocol).
@@ -129,7 +129,7 @@ Run each item as its own run ID.
 | P6 | `tools/workloads/p6_spark.sh` on the host: `pilot gen --save-traj` idle / beside `tools/gpu_load.py`, each with and without `--no-pin`; co-tenant load logged | `pilot compare` vs idle-pin |
 | P7 | `pilot --flags=<precision> gen`, memory peaks in `summary.json` | `plots memory` |
 
-On a Spark every command runs through `tools/spark_run.py` (§3.4). Every run also saves its figures under `<run>/figures/` (PNG, PDF and the CSV behind them) for the paper and the thesis.
+On a Spark every command runs through `tools/spark_run.py` (§3.4). Every run also saves its figures under `<run>/figures/` (PNG, PDF and the CSV behind them) for the paper.
 
 **Go/no-go #0:**
 - If P2 shows the RTX 5080 and the Spark are **pixel-identical** on all pairs, all the variation will come from L4. The pilot rentals show whether it does.

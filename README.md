@@ -8,6 +8,8 @@ It holds the code, the experiment records and the analysis outputs behind every 
 
 **Archive:** each release is archived on Zenodo. Cite the version that matches the paper, or the concept DOI [10.5281/zenodo.24581117](https://doi.org/10.5281/zenodo.24581117), which always resolves to the latest version. See [CITATION.cff](CITATION.cff).
 
+**Releases.** v2.1 is the version cited by the paper. It differs from v2.0 only in what the archive holds: the thesis-planning section of doc 10 was removed, the assistant instructions (`CLAUDE.md`) are left out of the archive, and the author affiliations in the metadata were corrected. No code, run record or analysis output changed.
+
 ## What the study does
 
 Decentralized GPU marketplaces pay untrusted owners of consumer GPUs to run generative-AI jobs. The study measures how much honest diffusion outputs (ComfyUI, SD1.5 and SDXL) vary across GPUs, reproduces two validation rules deployed on a public decentralized network, and tests whether they, and a proposed two-tier trajectory check, can tell cost-saving cheating apart from that honest variation. Settlement runs through a Solana escrow program with a provider bond.
@@ -27,7 +29,7 @@ Decentralized GPU marketplaces pay untrusted owners of consumer GPUs to run gene
 | `docs/05-revised-design.md` | Study design: research questions, evidence levels, heterogeneity levels, statistics |
 | `docs/06-code-audit.md` | Audit of ComfyUI and of the two deployed validators that the study reproduces |
 | `docs/07-runbook.md` | Step-by-step procedure for every experiment, with the findings recorded along the way |
-| `docs/10-paid-infrastructure-and-thesis.md` | Hardware, rented GPUs and budget |
+| `docs/10-paid-infrastructure.md` | Hardware, rented GPUs and budget |
 | `docs/11-go-no-go-0.md`, `docs/pilot-findings/` | Hardware pilot and its findings |
 | `docs/13-wp4-montecarlo.md` | Monte Carlo simulation of the analytical model |
 | `docs/16-confirmatory-run.md` | Pre-registered confirmatory run: criterion and analysis fixed before any job, result appended |

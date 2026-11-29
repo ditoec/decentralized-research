@@ -1,4 +1,4 @@
-# Infrastructure Plan (six shared DGX Sparks, US$200 on RunPod) and Thesis Operating Model
+# Infrastructure Plan (six shared DGX Sparks, US$200 on RunPod)
 
 Date: 2026-11-23 (third revision the same day). **Status: applied** to `05-revised-design.md`, `07-runbook.md` and the manuscript (§6). The corresponding author should still confirm it.
 
@@ -7,7 +7,7 @@ Date: 2026-11-23 (third revision the same day). **Status: applied** to `05-revis
 - All rented compute comes from **RunPod**, including the x86 Blackwell card and the host of the Solana local validator.
 - The only owned hardware is **six DGX Sparks, which also run a live production platform**. There are no owned RTX 5080s.
 
-Two objectives, in this order: **(1) the ESJ paper, (2) the thesis.** The paper's scope does not grow.
+The objective is the paper; its scope does not grow.
 
 RunPod prices below were read from runpod.io/pricing on 2026-11-23 (page dated 2026-11-12). Run times are estimates until the pilot measures them. Record the actual rate in each run manifest.
 
@@ -171,57 +171,7 @@ Spending rules:
 
 New risk for the schedule: the Sparks are shared, so their real throughput is unknown until pilot item P3. If the Spark workload does not fit in January, cut the reference config to 500 prompts before anything else.
 
-## 5. The thesis
-
-Assumption to confirm: this is one student's thesis (Maradita, UPH) in which the ESJ paper is the main publication. The repository holds no thesis requirements yet, so the points marked *check* depend on the programme.
-
-### 5.1 Relationship between paper and thesis
-
-The paper is the narrow, defensible core. The thesis is the superset: it contains the paper, plus the breadth that was deliberately cut from it. Nothing moves in the other direction; thesis topics must not leak back into the paper before submission.
-
-| Thesis chapter | Source |
-|---|---|
-| 1. Introduction, problem, research questions | Paper §1, widened |
-| 2. Background and literature review | Paper §2 plus the systematic review in `drafts/` (SLR), brought up to date |
-| 3. System and threat model, protocol | Paper §3-1, §3-2, with the full escrow design and state machine |
-| 4. Honest variation across GPUs | Paper RQ1, with the full per-pair tables the paper has no room for |
-| 5. Attack separability and the hardened check | Paper RQ2 |
-| 6. Deterrence model and settlement cost | Paper RQ3 and the propositions, with full proofs |
-| 7. Extensions (thesis-only) | See §5.2 |
-| 8. Discussion, limitations, conclusion | — |
-
-### 5.2 Thesis-only extensions (start after paper submission)
-
-Pick two or three. The first five need no paid infrastructure.
-
-1. **Language-model workloads** (Ollama): do the output-only ceiling and activation-style checks carry over?
-2. **Ancestral and SDE samplers** with CPU-side per-step noise as a protocol requirement.
-3. **Dishonest or colluding verifiers:** how 2-of-3 adjudication degrades with 10–20% lazy verifiers.
-4. **Broker versus chain:** the B3-versus-OC comparison as a measured arm, not an argument.
-5. **Reputation:** the ablation the paper skips.
-6. **Mainnet measurement** and **more GPU generations**, only if new funds appear. Both need a separate budget.
-
-### 5.3 How the work should operate
-
-- **One evidence base.** Paper and thesis both take every number from `experiments/runs/`. Thesis-only runs get their own work-package prefix (`wpT1`, …) so the two never mix.
-- **Freeze points.** Tag the repository at paper submission. The thesis cites that tag for the shared chapters and adds on top of it.
-- **Roles.**
-  - Corresponding author: scope, theory, writing, final say on any threshold or config change.
-  - Engineer: builds and runs from the runbook.
-  - Co-authors: review at each gate; one of them holds the RunPod account and approves every pod start.
-  - Platform admin of the DGX Sparks: agrees the research windows and is told before any heavy run (§2.2).
-- **Cadence.** A short weekly sync with three fixed items: runs finished (by run ID), RunPod spend against the US$200, and decisions needed. Decisions go into a dated log in `docs/`.
-- **Gates.** Keep the two go/no-go points of doc 05 and add two: **paper submitted** (thesis-only experiments may begin) and **reviews received** (reviewer requests take priority over thesis extensions).
-- **Keep part of the reserve for the review round.** Reviewers may ask for one more run on a rented card. Whatever is left of the US$100 reserve after WP3 is held for that, not spent on extras.
-- **Use the review period.** Thesis-only experiments and chapters 1–3 are written while the paper is under review. Reviewer comments then improve the thesis for free.
-- **Check with the programme:**
-  - thesis format and language;
-  - whether a published or accepted paper is a graduation requirement, and by when;
-  - how the journal's licence allows the article to be reused in the thesis;
-  - how co-authored work must be attributed in the thesis.
-- **Disclosure.** The break-and-fix result concerns deployed networks. Keep testing offline, and settle the disclosure to the affected teams before the preprint (doc 06 §2), not at thesis time.
-
-## 6. Where this plan was applied
+## 5. Where this plan was applied
 
 1. `05-revised-design.md`: §4.5 (hardware, levels, RunPod list, workloads, testbed), §6 claim 1, §7 risks, §8 timeline and pilot checklist.
 2. `07-runbook.md`: ground rules, §0, §1 (Spark rules and RunPod setup), §2 (pilot), §3.3 (timing), §3.4 (images and launcher), §4, §6, §7, §10.

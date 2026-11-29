@@ -1,4 +1,4 @@
-"""Figures from run folders, for the pilot report, the paper and the thesis.
+"""Figures from run folders, for the pilot report and the paper.
 
   python -m trajver.plots throughput RUN [RUN ...] --out fig.png      # P3: s/image per node (box)
   python -m trajver.plots w1 RUN [RUN ...] --out fig.png              # P5: adjacent cosine per step

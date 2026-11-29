@@ -1,30 +1,47 @@
-# Tokenized Settlement & Probabilistic Verification for Decentralized GPU Marketplaces
+# Supplementary Material: Calibrated Trajectory Verification for Escrow-Settled Diffusion Inference on Heterogeneous GPUs
 
-Research repository for the paper *Tokenized Settlement and Probabilistic Verification in a Decentralized GPU Marketplace for Generative AI Workloads* (A. R. Maradita, Universitas Pelita Harapan). The goal is a **Q1 journal** submission, primarily *Future Generation Computer Systems*.
+This repository is the supplementary material for the paper
 
-## Status
+> Maradita, A. R., Cahya, D. E., Rinaldi, E., & Yugopuspito, P. *Calibrated Trajectory Verification for Escrow-Settled Diffusion Inference on Heterogeneous GPUs*. Manuscript submitted to the *Emerging Science Journal*.
 
-The manuscript draft (`paper/manuscript_ESJ.docx`, Emerging Science Journal format) is written, with result placeholders. The experiments are pending and are run by the engineer following [docs/07-runbook.md](docs/07-runbook.md). Scope and timeline: [docs/05-revised-design.md](docs/05-revised-design.md).
+It holds the code, the experiment records and the analysis outputs behind every number, table and figure in the paper. The manuscript itself is not part of this repository.
 
-New to blockchain or trajectory verification? Start with the plain-language primer: [docs/09-primer.md](docs/09-primer.md).
+**Archive:** each release is archived on Zenodo. Cite the version that matches the paper, or the concept DOI [10.5281/zenodo.24581117](https://doi.org/10.5281/zenodo.24581117), which always resolves to the latest version. See [CITATION.cff](CITATION.cff).
+
+## What the study does
+
+Decentralized GPU marketplaces pay untrusted owners of consumer GPUs to run generative-AI jobs. The study measures how much honest diffusion outputs (ComfyUI, SD1.5 and SDXL) vary across GPUs, reproduces two validation rules deployed on a public decentralized network, and tests whether they, and a proposed two-tier trajectory check, can tell cost-saving cheating apart from that honest variation. Settlement runs through a Solana escrow program with a provider bond.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `drafts/` | Original source drafts (PDF and DOCX). Read-only reference |
-| `docs/` | [01 novelty & feasibility](docs/01-novelty-feasibility.md), [02 draft comparison](docs/02-draft-comparison.md), [03 publication plan](docs/03-publication-plan.md), [04 literature review](docs/04-literature-review.md), **[05 revised design (current)](docs/05-revised-design.md)**, [06 code audit](docs/06-code-audit.md) |
-| `paper/` | ESJ Word manuscript, journal template and guideline, generator script (`tools/`) |
-| `code/trajver/` | Python package: trajectory recording and commitment, verifiers (E0, E0-N, E1, E2-W, E2-H), forgeries and attacks, manifests, theory. See [code/README.md](code/README.md) |
+| `code/trajver/` | Python package: trajectory recording and Merkle commitment, the verifiers (E0, E0-N, E1, E2-W, E2-H), attacks and forgeries, calibration, analysis (`analysis_wp2`, `analysis_wp3`), theory. See [code/README.md](code/README.md) |
 | `code/comfyui_trajectory/` | ComfyUI custom node that records and commits the trajectory |
-| `code/program/` | Solana Anchor escrow program `trajescrow`, tests, path replay (WP5) |
-| `code/orchestrator/` | Minimal orchestrator: queue, assignment, relay, event log, reputation (WP5) |
-| `experiments/configs/` | Factor-grid configs and frozen thresholds (stored with their hash) |
-| `experiments/runs/` | One folder per run ID, each with a manifest. Large raw data is git-ignored |
-| `analysis/` | Statistics and figure scripts. Every figure cites a run ID |
+| `code/program/` | Solana Anchor escrow program, tests and lifecycle-path replay |
+| `code/orchestrator/` | Minimal orchestrator: queue, assignment, relay, event log, reputation |
+| `code/tools/` | Run scripts for the DGX Spark nodes and rented pods, the run catalog, sanitising, the Devnet testbed |
+| `experiments/configs/` | Prompt sets (PartiPrompts, Apache-2.0), model hashes, frozen thresholds (v1, and v2 for the recalibrated image tolerance) |
+| `experiments/runs/` | One folder per run: manifest, per-job records, verdicts and logs. Raw trajectories and images are not included (about 17 MB per job) |
+| `experiments/analysis/` | Analysis outputs per work package (`wp2`, `wp3`, `wp4`, `wp5`), each row carrying the run IDs it came from |
+| `docs/05-revised-design.md` | Study design: research questions, evidence levels, heterogeneity levels, statistics |
+| `docs/06-code-audit.md` | Audit of ComfyUI and of the two deployed validators that the study reproduces |
+| `docs/07-runbook.md` | Step-by-step procedure for every experiment, with the findings recorded along the way |
+| `docs/10-paid-infrastructure-and-thesis.md` | Hardware, rented GPUs and budget |
+| `docs/11-go-no-go-0.md`, `docs/pilot-findings/` | Hardware pilot and its findings |
+| `docs/13-wp4-montecarlo.md` | Monte Carlo simulation of the analytical model |
+| `docs/16-confirmatory-run.md` | Pre-registered confirmatory run: criterion and analysis fixed before any job, result appended |
+| `docs/ops/` | Operations log (`LOG.md`), run catalog with image contact sheets, dated reports |
 
 ## Reproducibility rules
 
-1. Every number in the paper must trace to a run ID in `experiments/runs/`.
-2. Thresholds are frozen and hashed before the main experiments. Changing one afterwards creates a new, labeled experiment group.
-3. Seeds, toolchain versions, ComfyUI commit, Ollama release and model digests go in each run manifest.
+1. Every number in the paper traces to a run ID in `experiments/runs/` and an analysis output in `experiments/analysis/`.
+2. Thresholds were frozen and hashed before the attack experiments. The one later change (the E1 image tolerance, thresholds v2) is a separate, labelled file, and both versions are reported.
+3. Seeds, software versions, the ComfyUI commit, the container image digest and model hashes are recorded in each run manifest.
+4. Internal host names and production co-tenant names are pseudonymised (`code/tools/sanitize_runs.py`); measured values are unchanged. SSH targets of the nodes are read from the environment.
+
+## Licence
+
+- Code (`code/`, and the scripts under `experiments/analysis/`): MIT, see [LICENSE](LICENSE).
+- Everything else (run records, analysis outputs, configurations, documentation, figures and images): Creative Commons Attribution 4.0 International, see [LICENSE-DATA.md](LICENSE-DATA.md).
+- Prompts come from PartiPrompts (Google Research, Apache-2.0).

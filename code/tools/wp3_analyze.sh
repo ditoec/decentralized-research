@@ -12,6 +12,7 @@
 # Node N is ${SPARK_SSH_PREFIX}(N+1) (docs/local-nodes.md).
 set -o pipefail  # no -u: bash 3.2 (macOS) treats empty arrays as unbound
 cd "$(dirname "$0")/../.."
+[[ " $* " == *" --no-fetch "* ]] || : "${SPARK_SSH_PREFIX:?set SPARK_SSH_PREFIX (user@ and network prefix of the Sparks, from docs/local-nodes.md) or pass --no-fetch}"
 FETCH=1; PARTIAL=(); for x in "$@"; do case $x in --no-fetch) FETCH=0;; --partial) PARTIAL=(--partial);; esac; done
 RUNS=experiments/runs; OUT=experiments/analysis/wp3; PY=code/.venv/bin/python
 D=20261126; V=20261127; X=sdxl-euler-rtx5090-01; RERUN=$D-wp3-rerun-sdxl-euler-spark3-01

@@ -6,6 +6,7 @@
 #   bash experiments/analysis/wp3/confirm/analyze.sh [--no-fetch]
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
+[[ " $* " == *" --no-fetch "* ]] || : "${SPARK_SSH_PREFIX:?set SPARK_SSH_PREFIX (user@ and network prefix of the Sparks, from docs/local-nodes.md) or pass --no-fetch}"
 RUNS=experiments/runs; OUT=experiments/analysis/wp3/confirm; PY=code/.venv/bin/python
 GEN=20261128-wp3-confirm-test-sdxl-fp16-sdpa-euler-nd-rtx4090-03-01; S=${GEN#*-}
 VER=20261128-wp3-verify-$S-on-spark4; E1I=20261128-wp3-e1img-$S-on-spark4; E0=20261128-wp3-e0-$S-on-spark3

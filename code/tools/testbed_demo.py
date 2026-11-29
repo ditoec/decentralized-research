@@ -28,6 +28,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -48,7 +49,8 @@ PROVIDERS = {  # on-chain name -> (source run on the verifier Sparks, label, bet
     "pod-b": ("20261126-wp3-atk-a3turbo-sdxl-euler-rtx5090-01", "A3-Turbo"),
     "pod-c": ("20261127-wp3-atkr-f2-sdxl-euler-rtx5090-01", "F2"),
 }
-VERIFIERS = {"spark5": "${SPARK5_SSH}", "spark6": "${SPARK6_SSH}"}
+# SSH targets of the verifier Sparks come from the environment (values in the git-ignored docs/local-nodes.md).
+VERIFIERS = {"spark5": os.environ.get("SPARK5_SSH", ""), "spark6": os.environ.get("SPARK6_SSH", "")}
 SDXL = "/models/checkpoints/sd_xl_base_1.0.safetensors"
 SDXL_SHA = "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
 TH = "../experiments/configs/thresholds_v1_sdxl_euler.json"

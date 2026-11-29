@@ -1,0 +1,24 @@
+{
+  "title": "Supplementary material for \"Calibrated Trajectory Verification for Escrow-Settled Diffusion Inference on Heterogeneous GPUs\"",
+  "upload_type": "software",
+  "description": "<p>Supplementary material for the paper <em>Calibrated Trajectory Verification for Escrow-Settled Diffusion Inference on Heterogeneous GPUs</em> by Anjas Risky Maradita, Dito Eka Cahya, Ekki Rinaldi and Pujianto Yugopuspito, submitted to the <em>Emerging Science Journal</em>.</p><p>It contains the code (trajectory recording and commitment, the reproduced deployed validators and the proposed two-tier check, attacks and forgeries, calibration and analysis, a Solana escrow program and orchestrator), the experiment records (run manifests, per-job records and verdicts, frozen thresholds), the analysis outputs behind every table and figure of the paper, the study design and runbook, the pre-registered confirmatory run, and the operations log with the run catalog. Raw trajectories and images are not included.</p><p>Code is licensed under MIT (LICENSE); data, documentation and figures under CC BY 4.0 (LICENSE-DATA.md).</p>",
+  "creators": [
+    {"name": "Maradita, Anjas Risky", "affiliation": "Faculty of Artificial Intelligence and Data Science, Universitas Pelita Harapan, Jakarta, Indonesia"},
+    {"name": "Cahya, Dito Eka", "affiliation": "Research Center for AI and Cybersecurity, National Research and Innovation Agency of Indonesia, Jakarta, Indonesia"},
+    {"name": "Rinaldi, Ekki", "affiliation": "Vektor Labs, Jakarta, Indonesia"},
+    {"name": "Yugopuspito, Pujianto", "affiliation": "Faculty of Artificial Intelligence and Data Science, Universitas Pelita Harapan, Jakarta, Indonesia"}
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "decentralized GPU marketplace",
+    "verifiable inference",
+    "diffusion models",
+    "probabilistic verification",
+    "GPU nondeterminism",
+    "smart-contract escrow",
+    "DePIN",
+    "supplementary material"
+  ],
+  "notes": "Supplementary material for a manuscript submitted to the Emerging Science Journal. Code under MIT; data and documentation under CC BY 4.0."
+}

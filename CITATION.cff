@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the paper and the archived version of this repository."
+title: "Supplementary material for \"Calibrated Trajectory Verification for Escrow-Settled Diffusion Inference on Heterogeneous GPUs\""
+type: software
+authors:
+  - family-names: Maradita
+    given-names: Anjas Risky
+    affiliation: "Faculty of Artificial Intelligence and Data Science, Universitas Pelita Harapan, Jakarta, Indonesia"
+  - family-names: Cahya
+    given-names: Dito Eka
+    affiliation: "Research Center for AI and Cybersecurity, National Research and Innovation Agency of Indonesia, Jakarta, Indonesia"
+  - family-names: Rinaldi
+    given-names: Ekki
+    affiliation: "Vektor Labs, Jakarta, Indonesia"
+  - family-names: Yugopuspito
+    given-names: Pujianto
+    affiliation: "Faculty of Artificial Intelligence and Data Science, Universitas Pelita Harapan, Jakarta, Indonesia"
+doi: 10.5281/zenodo.24581117
+repository-code: "https://github.com/ditoec/decentralized-research"
+license: CC-BY-4.0
+keywords:
+  - decentralized GPU marketplace
+  - verifiable inference
+  - diffusion models
+  - probabilistic verification
+  - smart-contract escrow
